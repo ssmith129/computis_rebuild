@@ -1,0 +1,1399 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    /* ========================================
+     * COMPUTIS DESIGN SYSTEM v2.0
+     * Optimized for density and usability
+     * ======================================== */
+
+    /* Base Colors */
+    --background: 0 0% 97%;
+    --foreground: 0 0% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+
+    /* Primary Brand Colors */
+    --primary: 218 91% 45%; /* #0B5ED7 - Vivid Blue */
+    --primary-hover: 218 91% 40%; /* Darker blue for hover */
+    --primary-light: 213 97% 87%; /* #DBEAFE */
+    --primary-foreground: 0 0% 100%; /* #FFFFFF - White */
+
+    /* Secondary Colors */
+    --secondary: 210 40% 96.1%;
+    --secondary-hover: 214 32% 91%;
+    --secondary-foreground: 0 0% 10%;
+
+    /* Accent - Computis Gold */
+    --accent: 45 90% 51%; /* #D4AF37 */
+    --accent-light: 48 77% 86%; /* #F5E6B8 */
+    --accent-foreground: 0 0% 10%;
+
+    /* Semantic Status Colors (WCAG AA Compliant) */
+    --success: 142 76% 36%; /* #16A34A */
+    --success-bg: 138 76% 87%; /* #DCFCE7 */
+    --success-text: 142 71% 20%; /* #166534 */
+
+    --warning: 32 95% 38%; /* #B45309 - Improved contrast */
+    --warning-bg: 48 96% 89%; /* #FEF3C7 */
+    --warning-text: 32 95% 27%; /* #92400E */
+
+    --error: 0 84% 60%; /* #DC2626 */
+    --error-bg: 0 86% 93%; /* #FEE2E2 */
+    --error-text: 0 71% 30%; /* #991B1B */
+
+    --info: 201 96% 32%; /* #0369A1 */
+    --info-bg: 199 89% 94%; /* #E0F2FE */
+    --info-text: 201 96% 26%; /* #075985 */
+
+    /* Neutral/Muted */
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    /* Destructive (alias for error) */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders & Inputs */
+    --border: 214.3 31.8% 91.4%;
+    --border-strong: 213 27% 84%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 218 91% 45%; /* #0B5ED7 - Vivid Blue */
+
+    /* Overlay */
+    --overlay: 0 0% 0% / 0.8;
+
+    /* Border Radius */
+    --radius: 0.5rem;
+    --radius-sm: 0.25rem;
+    --radius-md: 0.375rem;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+
+    /* Typography Scale (Optimized for Density) */
+    --font-size-display-lg: 1.5rem; /* 24px */
+    --font-size-display-sm: 1.25rem; /* 20px */
+    --font-size-heading-lg: 1.125rem; /* 18px - Page titles */
+    --font-size-heading-md: 1rem; /* 16px - Section titles */
+    --font-size-heading-sm: 0.875rem; /* 14px - Card titles */
+    --font-size-body-lg: 0.9375rem; /* 15px */
+    --font-size-body-md: 0.875rem; /* 14px - Default */
+    --font-size-body-sm: 0.8125rem; /* 13px - Dense UI */
+    --font-size-caption: 0.75rem; /* 12px */
+    --font-size-overline: 0.6875rem; /* 11px */
+
+    /* Spacing Scale (4px base unit) */
+    --space-0: 0;
+    --space-0-5: 0.125rem; /* 2px */
+    --space-1: 0.25rem; /* 4px */
+    --space-1-5: 0.375rem; /* 6px */
+    --space-2: 0.5rem; /* 8px */
+    --space-2-5: 0.625rem; /* 10px */
+    --space-3: 0.75rem; /* 12px */
+    --space-3-5: 0.875rem; /* 14px */
+    --space-4: 1rem; /* 16px */
+    --space-5: 1.25rem; /* 20px */
+    --space-6: 1.5rem; /* 24px */
+    --space-8: 2rem; /* 32px */
+
+    /* Component Sizing */
+    --button-height-sm: 2rem; /* 32px */
+    --button-height-md: 2.25rem; /* 36px */
+    --button-height-lg: 2.75rem; /* 44px */
+
+    --input-height-sm: 2rem; /* 32px */
+    --input-height-md: 2.25rem; /* 36px */
+    --input-height-lg: 2.75rem; /* 44px */
+
+    --table-row-height: 2.5rem; /* 40px */
+    --table-header-height: 2.25rem; /* 36px */
+
+    --card-padding-compact: 0.75rem; /* 12px */
+    --card-padding-standard: 1rem; /* 16px */
+    --card-padding-featured: 1.25rem; /* 20px */
+
+    /* Shadows (Subtle elevations) */
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+    --shadow-md:
+      0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg:
+      0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+    /* Dashboard specific colors - Dark sidebar */
+    --sidebar-background: 0 0% 10%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 0 0% 20%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 20%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 20%;
+    --sidebar-ring: 218 91% 45%; /* #0B5ED7 - Vivid Blue */
+
+    /* Sidebar dimensions */
+    --sidebar-width: 16rem;
+    --sidebar-width-mobile: 18rem;
+    --sidebar-width-icon: 3rem;
+
+    /* Chart colors (HSL for Tailwind integration) */
+    --chart-blue: 218 91% 45%; /* #0B5ED7 - Vivid Blue */
+    --chart-green: 142 76% 36%;
+    --chart-orange: 32 95% 44%;
+    --chart-yellow: 48 96% 53%;
+    --chart-cyan: 188 86% 53%;
+    --chart-red: 0 84% 60%;
+
+    /* Chart colors (hex — for SVG/canvas where HSL isn't practical) */
+    --chart-processed: #0F65E5;
+    --chart-source: #F5D462;
+    --chart-archived: #F87700;
+    --chart-ignored: #F24040;
+    --chart-success: #00A624;
+    --chart-warning-hex: #F87700;
+    --chart-failed: #F24040;
+    --chart-classified: #10b981;
+    --chart-pending: #f59e0b;
+    --chart-long-term-gains: #10b981;
+    --chart-short-term-gains: #3b82f6;
+    --chart-realized-losses: #ef4444;
+    --chart-neutral: #6b7280;
+
+    /* Sidebar muted text */
+    --sidebar-muted: 0 0% 64%; /* #a3a3a3 */
+
+    /* Z-Index Scale */
+    --z-base: 0;
+    --z-elevated: 10;
+    --z-dropdown: 50;
+    --z-sticky: 40;
+    --z-overlay: 100;
+    --z-drawer: 200;
+    --z-modal: 300;
+    --z-toast: 400;
+    --z-tooltip: 500;
+
+    /* Gray scale */
+    --gray-50: 210 40% 98%;
+    --gray-100: 210 40% 96%;
+    --gray-200: 214 32% 91%;
+    --gray-300: 213 27% 84%;
+    --gray-400: 215 20% 65%;
+    --gray-500: 220 9% 46%;
+    --gray-600: 215 14% 34%;
+    --gray-700: 217 19% 27%;
+    --gray-800: 215 28% 17%;
+    --gray-900: 222 84% 5%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    /* Sidebar dimensions (same as light mode) */
+    --sidebar-width: 16rem;
+    --sidebar-width-mobile: 18rem;
+    --sidebar-width-icon: 3rem;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@layer utilities {
+  /* ========================================
+   * TYPOGRAPHY UTILITIES
+   * ======================================== */
+
+  /* Display Typography */
+  .text-display-lg {
+    font-size: var(--font-size-display-lg);
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .text-display-sm {
+    font-size: var(--font-size-display-sm);
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  /* Heading Typography */
+  .text-heading-lg {
+    font-size: var(--font-size-heading-lg);
+    line-height: 1.375;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .text-heading-md {
+    font-size: var(--font-size-heading-md);
+    line-height: 1.375;
+    font-weight: 600;
+  }
+
+  .text-heading-sm {
+    font-size: var(--font-size-heading-sm);
+    line-height: 1.375;
+    font-weight: 500;
+  }
+
+  /* Body Typography */
+  .text-body-lg {
+    font-size: var(--font-size-body-lg);
+    line-height: 1.5;
+  }
+
+  .text-body-md {
+    font-size: var(--font-size-body-md);
+    line-height: 1.5;
+  }
+
+  .text-body-sm {
+    font-size: var(--font-size-body-sm);
+    line-height: 1.5;
+  }
+
+  /* Caption & Labels */
+  .text-caption {
+    font-size: var(--font-size-caption);
+    line-height: 1.375;
+    letter-spacing: 0.01em;
+  }
+
+  .text-overline {
+    font-size: var(--font-size-overline);
+    line-height: 1.375;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ========================================
+   * SEMANTIC COLOR UTILITIES
+   * ======================================== */
+
+  /* Success */
+  .text-success {
+    color: hsl(var(--success));
+  }
+  .bg-success {
+    background-color: hsl(var(--success));
+  }
+  .bg-success-soft {
+    background-color: hsl(var(--success-bg));
+  }
+  .border-success {
+    border-color: hsl(var(--success));
+  }
+
+  /* Warning */
+  .text-warning {
+    color: hsl(var(--warning));
+  }
+  .bg-warning {
+    background-color: hsl(var(--warning));
+  }
+  .bg-warning-soft {
+    background-color: hsl(var(--warning-bg));
+  }
+  .border-warning {
+    border-color: hsl(var(--warning));
+  }
+
+  /* Error */
+  .text-error {
+    color: hsl(var(--error));
+  }
+  .bg-error {
+    background-color: hsl(var(--error));
+  }
+  .bg-error-soft {
+    background-color: hsl(var(--error-bg));
+  }
+  .border-error {
+    border-color: hsl(var(--error));
+  }
+
+  /* Info */
+  .text-info {
+    color: hsl(var(--info));
+  }
+  .bg-info {
+    background-color: hsl(var(--info));
+  }
+  .bg-info-soft {
+    background-color: hsl(var(--info-bg));
+  }
+  .border-info {
+    border-color: hsl(var(--info));
+  }
+
+  /* ========================================
+   * SPACING UTILITIES (Dense Scale)
+   * ======================================== */
+
+  .gap-dense {
+    gap: var(--space-2);
+  } /* 8px */
+  .gap-comfortable {
+    gap: var(--space-4);
+  } /* 16px */
+  .gap-spacious {
+    gap: var(--space-6);
+  } /* 24px */
+
+  .p-compact {
+    padding: var(--card-padding-compact);
+  }
+  .p-standard {
+    padding: var(--card-padding-standard);
+  }
+  .p-featured {
+    padding: var(--card-padding-featured);
+  }
+
+  /* Standardized page content padding: 16px mobile, 24px tablet/desktop (directive 5.1, 6.1) */
+  .p-page {
+    padding: var(--space-4);
+  }
+  @media (min-width: 768px) {
+    .p-page {
+      padding: var(--space-6);
+    }
+  }
+
+  /* ========================================
+   * COMPONENT SIZE UTILITIES
+   * ======================================== */
+
+  /* Button Heights */
+  .h-btn-sm {
+    height: var(--button-height-sm);
+  }
+  .h-btn-md {
+    height: var(--button-height-md);
+  }
+  .h-btn-lg {
+    height: var(--button-height-lg);
+  }
+
+  /* Input Heights */
+  .h-input-sm {
+    height: var(--input-height-sm);
+  }
+  .h-input-md {
+    height: var(--input-height-md);
+  }
+  .h-input-lg {
+    height: var(--input-height-lg);
+  }
+
+  /* Table Dimensions */
+  .h-table-row {
+    height: var(--table-row-height);
+  }
+  .h-table-header {
+    height: var(--table-header-height);
+  }
+
+  /* ========================================
+   * EXISTING UTILITIES (Preserved)
+   * ======================================== */
+
+  .chart-bar {
+    transition: all 0.2s ease-in-out;
+  }
+
+  .chart-bar:hover {
+    opacity: 0.8;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Prevent horizontal scrolling */
+  .no-h-scroll {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  /* Ensure responsive images and media */
+  .responsive-media {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Responsive container with proper overflow */
+  .responsive-container {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+}
+
+@layer components {
+  /*
+   * Z-Index Layering Strategy:
+   *
+   * Uses CSS custom properties for consistent layering:
+   * --z-base (0): Base content, backgrounds
+   * --z-elevated (10): Floating elements, raised cards
+   * --z-sticky (40): Sticky headers, page sections
+   * --z-dropdown (50): Dropdowns, popovers, navigation
+   * --z-overlay (100): Backdrops, page overlays
+   * --z-drawer (200): Slide-out drawers, side panels
+   * --z-modal (300): Modals, dialogs
+   * --z-toast (400): Toasts, notifications
+   * --z-tooltip (500): Tooltips, critical top-layer
+   *
+   * Always use semantic classes instead of arbitrary z-index values
+   */
+
+  /* ============================================
+   * RESPONSIVE NAVIGATION SYSTEM
+   * ============================================
+   * Comprehensive responsive layout for header and sidebar
+   * Prevents overlapping and maintains structure across all screen sizes
+   *
+   * Breakpoints:
+   * - Mobile: < 640px (sm)
+   * - Tablet: 640px - 1024px (md to lg)
+   * - Desktop: 1024px+ (lg+)
+   * - Ultra-wide: 1920px+ (2xl+)
+   */
+
+  /* ============================================
+   * FIXED HEADER - REMAINS AT TOP DURING SCROLL
+   * ============================================ */
+
+  .app-header {
+    /* Minimum height for consistent layout */
+    min-height: 3.5rem; /* 56px */
+    /* Background and borders */
+    @apply bg-sidebar border-b border-sidebar;
+    /* Ensure header stays above all content */
+    isolation: isolate;
+    /* Prevent content overflow */
+    contain: layout style paint;
+    /* Smooth transitions for responsive changes */
+    transition:
+      padding 200ms ease-in-out,
+      min-height 200ms ease-in-out;
+  }
+
+  /* Fixed Header Container */
+  .header-container-fixed {
+    /* Fixed positioning - doesn't scroll with page */
+    position: fixed;
+    top: 0;
+    /* Minimum height matches header component */
+    min-height: 3.5rem; /* 56px */
+    /* Ensure smooth transitions */
+    transition:
+      left 200ms ease-in-out,
+      width 200ms ease-in-out;
+  }
+
+  /* Mobile: Full-width header */
+  @media (max-width: 767px) {
+    .header-container-fixed {
+      left: 0;
+      width: 100%;
+    }
+  }
+
+  /* Desktop: Header positioned right of sidebar */
+  @media (min-width: 768px) {
+    .header-container-fixed {
+      /* Position to right of sidebar */
+      left: var(--sidebar-width);
+      /* Width fills remaining space */
+      width: calc(100% - var(--sidebar-width));
+    }
+  }
+
+  /* Collapsed sidebar state */
+  @media (min-width: 768px) {
+    .header-container-fixed[data-sidebar-collapsed="true"] {
+      left: var(--sidebar-width-icon);
+      width: calc(100% - var(--sidebar-width-icon));
+    }
+  }
+
+  .page-titlebar {
+    @apply sticky top-0 z-40 bg-background border-b border-border;
+    /* Prevent z-index inheritance issues */
+    isolation: isolate;
+    /* Ensure proper stacking below header */
+    margin-top: 0;
+  }
+
+  .app-content {
+    /*
+     * IMPORTANT: vertical scroll relies on the *window* (the fixed header
+     * uses position: fixed + pt-[3.5rem] on content). Two things matter:
+     *  1) Do NOT add `overflow-y-auto`/`hidden` here — it would create a
+     *     nested scroll context whose parents are `min-h-screen` (no
+     *     max-height) so the inner scroll never triggers and the page
+     *     becomes un-scrollable in production.
+     *  2) Use `overflow-x: clip` instead of `overflow-x: hidden`. Per CSS
+     *     spec, `overflow-x: hidden` promotes the computed `overflow-y` to
+     *     `auto` (creating a hidden scroll container), but `overflow-x: clip`
+     *     does not — it just clips horizontally without forming a scroll
+     *     container. This is what lets the window own the vertical scroll.
+     */
+    @apply flex-1 min-h-0 bg-background max-w-full box-border;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    /* Ensure content doesn't interfere with header/sidebar */
+    position: relative;
+    z-index: 10;
+  }
+
+  /* ============================================
+   * SIDEBAR RESPONSIVE BEHAVIOR
+   * ============================================ */
+
+  .sidebar-container {
+    /* Mobile: Full height, positioned for sheet overlay */
+    @apply h-full;
+    /* Desktop: Fixed positioning with proper z-index */
+    transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Desktop sidebar - Fixed positioning */
+  @media (min-width: 768px) {
+    .sidebar-container {
+      /* Ensure sidebar doesn't overlap header */
+      position: relative;
+      z-index: 30;
+      /* Prevent content shift when sidebar toggles */
+      flex-shrink: 0;
+    }
+  }
+
+  /* Mobile sidebar - Sheet overlay behavior */
+  @media (max-width: 767px) {
+    .sidebar-container {
+      /* Sidebar as overlay sheet on mobile */
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      z-index: 40; /* Above content, below header */
+      /* Transform for slide-in animation */
+      transform: translateX(-100%);
+    }
+
+    .sidebar-container[data-state="open"] {
+      transform: translateX(0);
+    }
+  }
+
+  /* ============================================
+   * APP LAYOUT GRID - SIDEBAR + HEADER POSITIONING
+   * ============================================
+   *
+   * Desktop Layout (≥768px):
+   * ┌────────────┬────────────────────────────┐
+   * │            │         HEADER             │
+   * │  SIDEBAR   ├────────────────────────────┤
+   * │  (16rem)   │                            │
+   * │            │         CONTENT            │
+   * └────────────┴────────────────────────────┘
+   *
+   * Mobile Layout (<768px):
+   * ┌──────────────────────────────────────────┐
+   * │              HEADER                      │
+   * ├──────────────────────────────────────────┤
+   * │                                          │
+   * │              CONTENT                     │
+   * └──────────────────────────────────────────┘
+   * (Sidebar as overlay sheet)
+   */
+
+  .app-layout-grid {
+    display: grid;
+    min-height: 100vh;
+    width: 100%;
+    /* Use `clip` instead of `hidden` so we don't accidentally create a
+     * scroll container (overflow-x: hidden promotes overflow-y to auto). */
+    overflow-x: clip;
+    position: relative;
+  }
+
+  /*
+   * Mobile Layout (<768px)
+   * - Single column layout
+   * - Sidebar hidden (replaced by sheet overlay)
+   * - Header full-width at top
+   * - Content below header
+   */
+  @media (max-width: 767px) {
+    .app-layout-grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        "header"
+        "content";
+    }
+
+    /* Hide desktop sidebar on mobile */
+    .app-layout-grid > [data-sidebar="sidebar"] {
+      display: none;
+    }
+
+    /* Header full-width on mobile */
+    .app-layout-right-column {
+      grid-area: auto;
+    }
+  }
+
+  /*
+   * Desktop Layout (≥768px)
+   * - Two column layout using auto + 1fr
+   * - Left: Sidebar spacer (auto-sized by the sidebar component)
+   * - Right: Header + Content (fills remaining space)
+   * - The sidebar component manages its own width transitions
+   *   between expanded (16rem) and collapsed (3rem) states.
+   */
+  @media (min-width: 768px) {
+    .app-layout-grid {
+      grid-template-columns: auto 1fr;
+      grid-template-rows: 1fr;
+      grid-template-areas: "sidebar main";
+    }
+
+    /* Sidebar spacer div - the sidebar component handles its own width */
+    .app-layout-grid > .group.peer {
+      grid-area: sidebar;
+    }
+
+    /* Right column (header + content) */
+    .app-layout-right-column {
+      grid-area: main;
+      min-width: 0; /* Prevent grid blowout */
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  /*
+   * Ultra-Wide Screens (≥1920px)
+   * - Center content with max-width
+   * - Maintain sidebar at left edge
+   */
+  @media (min-width: 1920px) {
+    .app-layout-grid {
+      margin: 0 auto;
+    }
+  }
+
+  /* ============================================
+   * HEADER CONTAINER - RIGHT OF SIDEBAR
+   * ============================================ */
+
+  .header-container {
+    /* Positioned at top of right column */
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    width: 100%;
+    /* Prevent layout shift */
+    flex-shrink: 0;
+    /* Smooth transitions */
+    transition: padding 200ms ease-in-out;
+  }
+
+  /* Mobile: Full-width header */
+  @media (max-width: 767px) {
+    .header-container {
+      /* Full viewport width on mobile */
+      width: 100%;
+      left: 0;
+    }
+  }
+
+  /* Desktop: Header aligned to right of sidebar */
+  @media (min-width: 768px) {
+    .header-container {
+      /*
+       * Width is automatically constrained by grid column
+       * No need for calc() - grid handles it
+       */
+      width: 100%;
+    }
+  }
+
+  /* ============================================
+   * RIGHT COLUMN LAYOUT
+   * ============================================ */
+
+  .app-layout-right-column {
+    /* Flexbox column for header + content stacking */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-width: 0; /* Prevent flex/grid blowout */
+    position: relative;
+  }
+
+  /*
+   * Ensure proper layout sizing for the right column's children.
+   *
+   * Historical note: an earlier version of this rule applied `overflow: auto`
+   * to every non-header child. That worked when the header used the legacy
+   * `.header-container` class and the column had a constrained height. The
+   * header was later refactored to `.header-container-fixed` (position: fixed,
+   * out of flow) and the right column is now `min-h-screen` (no max-height),
+   * which made the inner `overflow: auto` create a broken scroll container —
+   * the page could not scroll vertically in production.
+   *
+   * The fixed header layout intentionally relies on the *window* as the
+   * scroll container, so we only constrain sizing here, never overflow.
+   */
+  .app-layout-right-column > *:not(.header-container):not(.header-container-fixed) {
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* ============================================
+   * RESPONSIVE LAYOUT UTILITIES
+   * ============================================ */
+
+  /* Prevent sidebar overlap on header */
+  @media (min-width: 768px) {
+    .header-container {
+      /* Header stays within its grid column */
+      margin-left: 0;
+      /* Ensure no overlap */
+      isolation: isolate;
+    }
+  }
+
+  /* Handle window resize smoothly */
+  .app-layout-grid,
+  .header-container,
+  .app-layout-right-column {
+    /* Smooth transitions during resize */
+    transition:
+      grid-template-columns 200ms ease-in-out,
+      width 200ms ease-in-out,
+      margin 200ms ease-in-out;
+  }
+
+  /* Prevent horizontal overflow during transitions.
+   * Using `clip` instead of `hidden` avoids creating implicit scroll
+   * containers on every grid child (which broke vertical page scroll). */
+  .app-layout-grid > * {
+    min-width: 0;
+    overflow-x: clip;
+  }
+
+  .btn-no-gap {
+    gap: 0 !important;
+  }
+  .btn-no-gap svg {
+    margin-right: 0 !important;
+  }
+
+  .no-h-scroll {
+    @apply relative overflow-x-hidden max-w-full box-border;
+  }
+
+  /* Enhanced Layout Utilities */
+  .layout-container {
+    @apply min-h-screen w-full overflow-x-hidden max-w-full box-border;
+  }
+
+  .fixed-header {
+    @apply fixed top-0 left-0 right-0 z-50 bg-sidebar border-b border-sidebar-border h-auto;
+  }
+
+  .fixed-navigation {
+    @apply fixed left-0 top-0 bottom-0 z-30 w-[--sidebar-width] bg-sidebar border-r border-sidebar-border;
+    transition: transform 300ms ease-in-out;
+  }
+
+  .content-with-fixed-elements {
+    @apply flex-1 flex flex-col overflow-x-hidden max-w-full min-h-screen;
+  }
+
+  .scrollable-cards {
+    @apply overflow-x-auto overflow-y-hidden flex items-start scroll-smooth touch-pan-x;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(156, 163, 175, 0.5) transparent;
+  }
+
+  .scrollable-cards::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .scrollable-cards::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollable-cards::-webkit-scrollbar-thumb {
+    background-color: rgba(156, 163, 175, 0.5);
+    border-radius: 3px;
+  }
+
+  .scrollable-cards::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(156, 163, 175, 0.7);
+  }
+
+  .scrollable-table {
+    @apply overflow-x-auto overflow-y-hidden relative w-full scroll-smooth rounded-lg border border-border bg-card touch-pan-x;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(156, 163, 175, 0.5) transparent;
+  }
+
+  .scrollable-table::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .scrollable-table::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollable-table::-webkit-scrollbar-thumb {
+    background-color: rgba(156, 163, 175, 0.5);
+    border-radius: 3px;
+  }
+
+  .scrollable-table::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(156, 163, 175, 0.7);
+  }
+
+  .enhanced-card {
+    @apply rounded-lg border bg-card text-card-foreground shadow-sm;
+  }
+
+  .enhanced-card.scrollable {
+    @apply overflow-x-auto overflow-y-hidden scroll-smooth touch-pan-x flex-shrink-0;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .responsive-grid {
+    @apply grid overflow-x-hidden max-w-full;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(var(--min-card-width, 300px), 1fr)
+    );
+  }
+}
+
+/* Responsive enhancements */
+@layer base {
+  /* Fixed root font-size for deterministic rem-based token resolution (directive 1.4) */
+  html {
+    font-size: 16px !important;
+  }
+
+  /* Reset heading sizes so tokens control them exclusively */
+  h1, h2, h3, h4 {
+    font-size: inherit !important;
+  }
+
+  body {
+    touch-action: pan-x pan-y pinch-zoom;
+  }
+
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Universal focus ring for WCAG 2.4.7 compliance (directive 8.1) */
+  *:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: inherit;
+  }
+}
+
+@layer utilities {
+  .touch-target {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .touch-pan {
+    touch-action: pan-x pan-y pinch-zoom;
+  }
+  .media-fluid {
+    width: 100%;
+    height: auto;
+  }
+  .interactive {
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  @media (hover: hover) {
+    .interactive:hover {
+      filter: brightness(0.98);
+    }
+  }
+  @media (hover: none) {
+    .interactive:active {
+      transform: scale(0.98);
+    }
+  }
+
+  /* ============================================
+   * NAVIGATION SPACING UTILITIES
+   * ============================================ */
+
+  /* Prevent header/sidebar overlap with proper spacing */
+  .main-content-offset {
+    /* Mobile: Account for header only */
+    padding-top: 0;
+  }
+
+  @media (min-width: 768px) {
+    .main-content-offset {
+      /* Desktop: No offset needed (sidebar is beside content) */
+      padding-top: 0;
+    }
+  }
+
+  /* Safe area for content to avoid navigation overlap */
+  .nav-safe-area {
+    /* Mobile: Top padding for header */
+    padding-top: env(safe-area-inset-top);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  /* ============================================
+   * RESPONSIVE BREAKPOINT UTILITIES
+   * ============================================ */
+
+  /* Tablet-specific optimizations (768px-1024px) */
+  @media (min-width: 768px) and (max-width: 1024px) {
+    .tablet-stack {
+      flex-direction: column;
+    }
+    .tablet-full {
+      width: 100%;
+    }
+    .tablet-spacing {
+      padding: 1rem;
+    }
+    /* Ensure header stays visible on tablet scroll */
+    .app-header {
+      position: -webkit-sticky;
+      position: sticky;
+      will-change: transform;
+    }
+  }
+
+  /* ============================================
+   * ACCESSIBILITY - FOCUS MANAGEMENT
+   * ============================================ */
+
+  /* Skip to main content link for keyboard navigation */
+  .skip-to-main {
+    @apply absolute left-0 top-0 z-overlay bg-primary text-primary-foreground px-4 py-2 rounded-br-md;
+    transform: translateY(-100%);
+    transition: transform 200ms ease-in-out;
+  }
+
+  .skip-to-main:focus {
+    transform: translateY(0);
+  }
+
+  /* Ensure interactive elements in nav are keyboard accessible */
+  .nav-item-focus {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+    transition: all 150ms ease-in-out;
+  }
+
+  /* ============================================
+   * PREVENT LAYOUT SHIFT
+   * ============================================ */
+
+  /* Prevent cumulative layout shift when sidebar toggles */
+  .layout-stable {
+    contain: layout style;
+  }
+
+  /* Reserve space for sidebar on desktop */
+  @media (min-width: 768px) {
+    .sidebar-spacer {
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+    }
+  }
+
+  /* Portrait tablet optimizations (768px-834px) */
+  @media (min-width: 768px) and (max-width: 834px) and (orientation: portrait) {
+    .tablet-portrait-hide {
+      display: none;
+    }
+    .tablet-portrait-stack {
+      flex-direction: column;
+    }
+  }
+
+  /* Landscape tablet optimizations (834px-1024px) */
+  @media (min-width: 834px) and (max-width: 1024px) and (orientation: landscape) {
+    .tablet-landscape-row {
+      flex-direction: row;
+    }
+    .tablet-landscape-spacing {
+      padding: 1.5rem;
+    }
+  }
+
+  /* ============================================
+   * RESPONSIVE TRANSACTIONS TABLE
+   * ============================================
+   * Mobile-first approach with progressive enhancement
+   * Breakpoints: Mobile (≤767px), Tablet (768px-1023px), Desktop (≥1024px)
+   */
+
+  /* Table Container */
+  .responsive-table-container {
+    @apply relative overflow-x-auto overflow-y-hidden w-full rounded-lg border border-border bg-card;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(156, 163, 175, 0.5) transparent;
+  }
+
+  .responsive-table-container::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .responsive-table-container::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .responsive-table-container::-webkit-scrollbar-thumb {
+    background-color: rgba(156, 163, 175, 0.5);
+    border-radius: 4px;
+  }
+
+  .responsive-table-container::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(156, 163, 175, 0.7);
+  }
+
+  /* Base Table Styles */
+  .responsive-transactions-table {
+    @apply min-w-full table-fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  /* Table Row Styles */
+  .table-row-responsive {
+    @apply h-auto;
+    min-height: 3rem;
+  }
+
+  @media (min-width: 768px) {
+    .table-row-responsive {
+      @apply h-12;
+    }
+  }
+
+  /* ============================================
+   * COLUMN DEFINITIONS
+   * Each column has specific width and visibility rules
+   * ============================================ */
+
+  /* Checkbox Column - Always visible, fixed width */
+  .checkbox-column {
+    @apply w-14 pl-4 pr-2 py-3 align-middle;
+    position: sticky;
+    left: 0;
+    z-index: 10;
+    background-color: hsl(var(--card));
+  }
+
+  @media (min-width: 768px) {
+    .checkbox-column {
+      @apply w-16 pl-10 pr-1.5 py-2;
+      position: static;
+    }
+  }
+
+  /* View Column - Always visible, fixed width */
+  .view-column {
+    @apply w-14 px-2 py-3 text-xs align-middle;
+  }
+
+  @media (min-width: 768px) {
+    .view-column {
+      @apply w-10 px-1.5 py-2;
+    }
+  }
+
+  /* Date Column - Always visible, priority content */
+  .date-column {
+    @apply w-28 px-2 py-3 font-medium text-sm align-middle;
+  }
+
+  @media (min-width: 768px) {
+    .date-column {
+      @apply w-24 px-1.5 py-2;
+    }
+  }
+
+  /* Type Column - Hidden on mobile, visible on tablet+ */
+  .type-column {
+    @apply hidden px-2 py-3 text-sm align-middle;
+  }
+
+  @media (min-width: 768px) {
+    .type-column {
+      @apply table-cell w-20 px-1.5 py-2;
+    }
+  }
+
+  /* Asset Column - Always visible, priority content */
+  .asset-column {
+    @apply w-36 px-2 py-3 text-sm align-middle;
+  }
+
+  @media (min-width: 768px) {
+    .asset-column {
+      @apply w-36 px-1.5 py-2;
+    }
+  }
+
+  /* Amount Column - Always visible, priority content */
+  .amount-column {
+    @apply w-28 px-2 py-3 font-mono text-sm align-middle;
+  }
+
+  @media (min-width: 768px) {
+    .amount-column {
+      @apply w-24 px-1.5 py-2;
+    }
+  }
+
+  /* FMV Column - Hidden on mobile, visible on tablet+ */
+  .fmv-column {
+    @apply hidden px-2 py-3 font-mono text-sm align-middle;
+  }
+
+  @media (min-width: 768px) {
+    .fmv-column {
+      @apply table-cell w-28 px-1.5 py-2;
+    }
+  }
+
+  /* AI Classification Column - Hidden on mobile, visible on tablet+ */
+  .classification-column {
+    @apply hidden px-2 py-3 text-xs align-middle;
+  }
+
+  @media (min-width: 768px) {
+    .classification-column {
+      @apply table-cell w-32 px-1.5 py-2;
+    }
+  }
+
+  /* Confidence Column - Always visible, priority content */
+  .confidence-column {
+    @apply w-24 px-2 py-3 text-sm align-middle;
+  }
+
+  @media (min-width: 768px) {
+    .confidence-column {
+      @apply w-24 px-1.5 py-2;
+    }
+  }
+
+  /* Status Column - Always visible, priority content */
+  .status-column {
+    @apply w-28 px-2 py-3 text-sm align-middle;
+  }
+
+  @media (min-width: 768px) {
+    .status-column {
+      @apply w-28 px-1.5 py-2;
+    }
+  }
+
+  /* Actions Column - Always visible, fixed width */
+  .actions-column {
+    @apply w-32 px-2 py-3 text-xs align-middle;
+    position: sticky;
+    right: 0;
+    z-index: 10;
+    background-color: hsl(var(--card));
+  }
+
+  @media (min-width: 768px) {
+    .actions-column {
+      @apply w-28 px-1.5 py-2;
+      position: static;
+    }
+  }
+
+  /* ============================================
+   * TEXT TRUNCATION & OVERFLOW HANDLING
+   * ============================================ */
+
+  .asset-column span.truncate,
+  .classification-column .truncate {
+    @apply overflow-hidden text-ellipsis whitespace-nowrap;
+    display: inline-block;
+  }
+
+  /* ============================================
+   * TOUCH-FRIENDLY INTERACTIONS
+   * ============================================ */
+
+  /* Ensure minimum touch target size on mobile (44x44px per WCAG) */
+  @media (max-width: 767px) {
+    .responsive-transactions-table button,
+    .responsive-transactions-table [role="checkbox"] {
+      min-width: 44px;
+      min-height: 44px;
+    }
+  }
+
+  /* ============================================
+   * ACCESSIBILITY ENHANCEMENTS
+   * ============================================ */
+
+  /* Focus visible styles for keyboard navigation */
+  .responsive-transactions-table *:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2;
+  }
+
+  /* Ensure proper color contrast for WCAG AA compliance */
+  .responsive-transactions-table th {
+    @apply text-muted-foreground font-medium;
+  }
+
+  /* High contrast mode support */
+  @media (prefers-contrast: high) {
+    .responsive-transactions-table {
+      @apply border-2;
+    }
+    .responsive-transactions-table th,
+    .responsive-transactions-table td {
+      @apply border border-border;
+    }
+  }
+
+  /* ============================================
+   * REDUCED MOTION SUPPORT
+   * ============================================ */
+
+  @media (prefers-reduced-motion: reduce) {
+    .responsive-table-container,
+    .responsive-transactions-table * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* ============================================
+   * PRINT STYLES
+   * ============================================ */
+
+  @media print {
+    .responsive-table-container {
+      @apply overflow-visible border-0;
+    }
+
+    .responsive-transactions-table {
+      @apply table-auto;
+    }
+
+    /* Show all columns when printing */
+    .type-column,
+    .fmv-column,
+    .classification-column {
+      @apply table-cell;
+    }
+
+    /* Hide interactive elements */
+    .checkbox-column,
+    .view-column,
+    .actions-column {
+      @apply hidden;
+    }
+  }
+}
