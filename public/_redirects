@@ -1,0 +1,5 @@
+# SPA history fallback. Without this, every deep link, refresh and bookmark on
+# the Netlify host returns a CDN 404 — the app is only reachable at "/".
+# Mirrors the rewrite that already exists in vercel.json.
+/api/*  /api/:splat  200
+/*      /index.html  200

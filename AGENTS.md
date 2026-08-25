@@ -1,164 +1,86 @@
-# Fusion Starter
+# Computis App — working agreements
 
-A production-ready full-stack React application template with integrated Express server, featuring React Router 6 SPA mode, TypeScript, Vitest, Zod and modern tooling.
+Crypto tax and accounting workspace for accountants and CPAs. React 18 SPA
+(React Router 6) with an integrated Express server, built with Vite 7 and
+Tailwind 3 on Radix + shadcn/ui.
 
-While the starter comes with a express server, only create endpoint when strictly neccesary, for example to encapsulate logic that must leave in the server, such as private keys handling, or certain DB operations, db...
+## Rebuild in progress
 
-## Tech Stack
+This repository is mid-rebuild against a phased plan. Read the phase plan before
+starting work; phases are dependency-ordered and each has a gate that must pass
+before the next opens.
 
-- **PNPM**: Prefer pnpm
-- **Frontend**: React 18 + React Router 6 (spa) + TypeScript + Vite + TailwindCSS 3
-- **Backend**: Express server integrated with Vite dev server
-- **Testing**: Vitest
-- **UI**: Radix UI + TailwindCSS 3 + Lucide React icons
+## Non-negotiables
 
-## Project Structure
+1. **Tokens are a constraint, not a suggestion.**
+   `client/global.css` is the only token source (129 custom properties). Never
+   write a raw Tailwind palette class (`bg-blue-600`, `text-gray-800`) in
+   `client/components/**` or `client/pages/**`. `pnpm lint:gate` fails on any
+   new one; `eslint-baseline.json` records the pre-existing debt, which only
+   goes down.
+
+2. **No status by colour alone.**
+   Any status, severity or confidence surface pairs colour with an icon **and**
+   a word. Semantic `--success` / `--warning` / `--error` are fills and borders;
+   small text uses the `*-text` tier, which is contrast-tuned for white
+   backgrounds.
+
+3. **No fabricated domain data.**
+   This is an IRS-adjacent system of record. When a field has no real value,
+   render an em-dash or a skeleton. Never compute a plausible substitute —
+   a wrong number is worse than a blank one here.
+
+4. **Affordances must be honest.**
+   Anything that looks interactive must work. A sort control with no handler, a
+   theme toggle that writes to nothing, a "coming soon" toast on a primary
+   action — each is both an accessibility defect and a trust defect.
+
+5. **Routes live in the manifest.**
+   `client/routes/manifest.ts` is the single source for the router and the
+   sidebar. Adding a route means adding it there with a `group`; `"hidden"` is
+   allowed but requires a `hiddenReason`. `App.tsx` maps every manifest path to
+   an element via `Record<RoutePath, ReactElement>`, so a route without a page —
+   or a page without a route — is a compile error.
+
+6. **Do not regress the strong baseline.**
+   Global `*:focus-visible` ring (`global.css:980`), per-row indexed
+   `aria-label`s, 44px touch targets on primary row actions, `aria-valuenow`,
+   the `Button` primitive's loading/focus/active states, and the 40px row /
+   25-per-page density CPAs rely on. These meet or exceed the bar — protect them.
+
+## Commands
 
 ```
-client/                   # React SPA frontend
-├── pages/                # Route components (Index.tsx = home)
-├── components/ui/        # Pre-built UI component library
-├── App.tsx                # App entry point and with SPA routing setup
-└── global.css            # TailwindCSS 3 theming and global styles
+pnpm dev                 # Vite dev server + Express middleware, port 8080
+pnpm typecheck           # tsc — must pass before every commit
+pnpm test                # Vitest (jsdom)
+pnpm lint                # report every raw-palette literal
+pnpm lint:gate           # fail only on NEW literals vs eslint-baseline.json
+pnpm build:client        # production build to dist/spa
+pnpm preview             # serve the build on 127.0.0.1:4173
 
-server/                   # Express API backend
-├── index.ts              # Main server setup (express config + routes)
-└── routes/               # API handlers
-
-shared/                   # Types used by both client & server
-└── api.ts                # Example of how to share api interfaces
+pnpm a11y:baseline       # axe-core across every route -> a11y-baseline.json
+pnpm visual:baseline     # capture visual baseline  (needs preview running)
+pnpm visual:compare      # diff current render against the baseline
 ```
 
-## Key Features
+## Project structure
 
-## SPA Routing System
-
-The routing system is powered by React Router 6:
-
-- `client/pages/Index.tsx` represents the home page.
-- Routes are defined in `client/App.tsx` using the `react-router-dom` import
-- Route files are located in the `client/pages/` directory
-
-For example, routes can be defined with:
-
-```typescript
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-
-<Routes>
-  <Route path="/" element={<Index />} />
-  {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-  <Route path="*" element={<NotFound />} />
-</Routes>;
+```
+client/
+  routes/manifest.ts     # routing + navigation single source
+  pages/                 # one component per route
+  components/ui/         # vendored shadcn primitives — lint-exempt
+  components/<feature>/  # feature components
+  global.css             # design tokens (the only token source)
+server/                  # Express API (currently unused by the client)
+shared/                  # types shared by client and server
+tests/                   # Vitest specs and setup
+scripts/                 # a11y, visual and design-capture harnesses
 ```
 
-### Styling System
+## Deployment
 
-- **Primary**: TailwindCSS 3 utility classes
-- **Theme and design tokens**: Configure in `client/global.css` 
-- **UI components**: Pre-built library in `client/components/ui/`
-- **Utility**: `cn()` function combines `clsx` + `tailwind-merge` for conditional classes
-
-```typescript
-// cn utility usage
-className={cn(
-  "base-classes",
-  { "conditional-class": condition },
-  props.className  // User overrides
-)}
-```
-
-### Express Server Integration
-
-- **Development**: Single port (8080) for both frontend/backend
-- **Hot reload**: Both client and server code
-- **API endpoints**: Prefixed with `/api/`
-
-#### Example API Routes
-- `GET /api/ping` - Simple ping api
-- `GET /api/demo` - Demo endpoint  
-
-### Shared Types
-Import consistent types in both client and server:
-```typescript
-import { DemoResponse } from '@shared/api';
-```
-
-Path aliases:
-- `@shared/*` - Shared folder
-- `@/*` - Client folder
-
-## Development Commands
-
-```bash
-pnpm dev        # Start dev server (client + server)
-pnpm build      # Production build
-pnpm start      # Start production server
-pnpm typecheck  # TypeScript validation
-pnpm test          # Run Vitest tests
-```
-
-## Adding Features
-
-### Add new colors to the theme
-
-Open `client/global.css` and `tailwind.config.ts` and add new tailwind colors.
-
-### New API Route
-1. **Optional**: Create a shared interface in `shared/api.ts`:
-```typescript
-export interface MyRouteResponse {
-  message: string;
-  // Add other response properties here
-}
-```
-
-2. Create a new route handler in `server/routes/my-route.ts`:
-```typescript
-import { RequestHandler } from "express";
-import { MyRouteResponse } from "@shared/api"; // Optional: for type safety
-
-export const handleMyRoute: RequestHandler = (req, res) => {
-  const response: MyRouteResponse = {
-    message: 'Hello from my endpoint!'
-  };
-  res.json(response);
-};
-```
-
-3. Register the route in `server/index.ts`:
-```typescript
-import { handleMyRoute } from "./routes/my-route";
-
-// Add to the createServer function:
-app.get("/api/my-endpoint", handleMyRoute);
-```
-
-4. Use in React components with type safety:
-```typescript
-import { MyRouteResponse } from '@shared/api'; // Optional: for type safety
-
-const response = await fetch('/api/my-endpoint');
-const data: MyRouteResponse = await response.json();
-```
-
-### New Page Route
-1. Create component in `client/pages/MyPage.tsx`
-2. Add route in `client/App.tsx`:
-```typescript
-<Route path="/my-page" element={<MyPage />} />
-```
-
-## Production Deployment
-
-- **Standard**: `pnpm build`
-- **Binary**: Self-contained executables (Linux, macOS, Windows)
-- **Cloud Deployment**: Use either Netlify or Vercel via their MCP integrations for easy deployment. Both providers work well with this starter template.
-
-## Architecture Notes
-
-- Single-port development with Vite + Express integration
-- TypeScript throughout (client, server, shared)
-- Full hot reload for rapid development
-- Production-ready with multiple deployment options
-- Comprehensive UI component library included
-- Type-safe API communication via shared interfaces
+The SPA history fallback exists for **both** hosts: `public/_redirects` for
+Netlify, `rewrites` in `vercel.json` for Vercel. Security headers are mirrored
+in `netlify.toml`. If you add a header to one, add it to the other.

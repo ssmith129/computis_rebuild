@@ -33,7 +33,7 @@ import {
  */
 export function EnhancedDashboard() {
   return (
-    <DashboardLayout activeItem="Dashboard">
+    <DashboardLayout>
       {/* This content replaces the default DashboardContent */}
       <div className="app-content bg-gray-50">
         {/* Page Header - Fixed when scrolling */}

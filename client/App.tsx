@@ -1,10 +1,12 @@
 import "./global.css";
 
+import type { ReactElement } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { createRoot } from "react-dom/client";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { ROUTES, type RoutePath } from "@/routes/manifest";
 import Index from "./pages/Index";
 import Transactions from "./pages/Transactions";
 import Wallets from "./pages/Wallets";
@@ -24,6 +26,31 @@ import DesignSystemShowcase from "./pages/DesignSystemShowcase";
 import RenderClassificationInsights from "./pages/RenderClassificationInsights";
 import NotFound from "./pages/NotFound";
 
+/**
+ * Every path in the manifest must have an element here, and every element here
+ * must correspond to a manifest path. `Record<RoutePath, ReactElement>` makes
+ * both directions a compile error rather than a runtime surprise.
+ */
+const ROUTE_ELEMENTS: Record<RoutePath, ReactElement> = {
+  "/": <Index />,
+  "/transactions": <Transactions />,
+  "/wallets": <Wallets />,
+  "/clients": <Clients />,
+  "/rule-engine": <RuleEngine />,
+  "/data-anomaly-detection": <DataAnomalyDetection />,
+  "/wallet-ingestion": <WalletIngestion />,
+  "/irs-8949": <Irs8949 />,
+  "/gain-loss": <GainLoss />,
+  "/exports": <Exports />,
+  "/settings": <Settings />,
+  "/preferences": <Preferences />,
+  "/my-account": <MyAccount />,
+  "/help": <HelpPage />,
+  "/keyboard-shortcuts": <KeyboardShortcuts />,
+  "/design-system": <DesignSystemShowcase />,
+  "/_render/classification-insights": <RenderClassificationInsights />,
+};
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -32,30 +59,13 @@ const App = () => (
       <Toaster />
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/transactions" element={<Transactions />} />
-          <Route
-            path="/data-anomaly-detection"
-            element={<DataAnomalyDetection />}
-          />
-          <Route path="/wallets" element={<Wallets />} />
-          <Route path="/wallet-ingestion" element={<WalletIngestion />} />
-          <Route path="/clients" element={<Clients />} />
-          <Route path="/irs-8949" element={<Irs8949 />} />
-          <Route path="/gain-loss" element={<GainLoss />} />
-          <Route path="/exports" element={<Exports />} />
-          <Route path="/settings" element={<Settings />} />
-          <Route path="/preferences" element={<Preferences />} />
-          <Route path="/rule-engine" element={<RuleEngine />} />
-          <Route path="/my-account" element={<MyAccount />} />
-          <Route path="/help" element={<HelpPage />} />
-          <Route path="/keyboard-shortcuts" element={<KeyboardShortcuts />} />
-          <Route path="/design-system" element={<DesignSystemShowcase />} />
-          <Route
-            path="/_render/classification-insights"
-            element={<RenderClassificationInsights />}
-          />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          {ROUTES.map((route) => (
+            <Route
+              key={route.path}
+              path={route.path}
+              element={ROUTE_ELEMENTS[route.path]}
+            />
+          ))}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
