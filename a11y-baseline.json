@@ -1,0 +1,268 @@
+{
+  "base": "http://127.0.0.1:4173",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa"
+  ],
+  "routes": {
+    "/": {
+      "httpStatus": 200,
+      "violationCount": 27,
+      "rules": {
+        "aria-progressbar-name": {
+          "impact": "serious",
+          "nodes": 2
+        },
+        "aria-valid-attr-value": {
+          "impact": "critical",
+          "nodes": 1
+        },
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 24
+        }
+      }
+    },
+    "/transactions": {
+      "httpStatus": 200,
+      "violationCount": 24,
+      "rules": {
+        "aria-prohibited-attr": {
+          "impact": "serious",
+          "nodes": 3
+        },
+        "button-name": {
+          "impact": "critical",
+          "nodes": 2
+        },
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 19
+        }
+      }
+    },
+    "/wallets": {
+      "httpStatus": 200,
+      "violationCount": 4,
+      "rules": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 4
+        }
+      }
+    },
+    "/clients": {
+      "httpStatus": 200,
+      "violationCount": 25,
+      "rules": {
+        "aria-valid-attr-value": {
+          "impact": "critical",
+          "nodes": 1
+        },
+        "button-name": {
+          "impact": "critical",
+          "nodes": 17
+        },
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 7
+        }
+      }
+    },
+    "/rule-engine": {
+      "httpStatus": 200,
+      "violationCount": 22,
+      "rules": {
+        "aria-valid-attr-value": {
+          "impact": "critical",
+          "nodes": 1
+        },
+        "button-name": {
+          "impact": "critical",
+          "nodes": 15
+        },
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 6
+        }
+      }
+    },
+    "/data-anomaly-detection": {
+      "httpStatus": 200,
+      "violationCount": 3,
+      "rules": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 3
+        }
+      }
+    },
+    "/wallet-ingestion": {
+      "httpStatus": 200,
+      "violationCount": 20,
+      "rules": {
+        "button-name": {
+          "impact": "critical",
+          "nodes": 9
+        },
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 10
+        },
+        "link-name": {
+          "impact": "serious",
+          "nodes": 1
+        }
+      }
+    },
+    "/irs-8949": {
+      "httpStatus": 200,
+      "violationCount": 12,
+      "rules": {
+        "aria-valid-attr-value": {
+          "impact": "critical",
+          "nodes": 1
+        },
+        "button-name": {
+          "impact": "critical",
+          "nodes": 6
+        },
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 5
+        }
+      }
+    },
+    "/gain-loss": {
+      "httpStatus": 200,
+      "violationCount": 36,
+      "rules": {
+        "aria-progressbar-name": {
+          "impact": "serious",
+          "nodes": 2
+        },
+        "aria-valid-attr-value": {
+          "impact": "critical",
+          "nodes": 1
+        },
+        "button-name": {
+          "impact": "critical",
+          "nodes": 1
+        },
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 32
+        }
+      }
+    },
+    "/exports": {
+      "httpStatus": 200,
+      "violationCount": 20,
+      "rules": {
+        "aria-progressbar-name": {
+          "impact": "serious",
+          "nodes": 3
+        },
+        "button-name": {
+          "impact": "critical",
+          "nodes": 9
+        },
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 5
+        },
+        "nested-interactive": {
+          "impact": "serious",
+          "nodes": 3
+        }
+      }
+    },
+    "/settings": {
+      "httpStatus": 200,
+      "violationCount": 7,
+      "rules": {
+        "aria-valid-attr-value": {
+          "impact": "critical",
+          "nodes": 1
+        },
+        "button-name": {
+          "impact": "critical",
+          "nodes": 1
+        },
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 5
+        }
+      }
+    },
+    "/preferences": {
+      "httpStatus": 200,
+      "violationCount": 9,
+      "rules": {
+        "aria-input-field-name": {
+          "impact": "serious",
+          "nodes": 1
+        },
+        "aria-valid-attr-value": {
+          "impact": "critical",
+          "nodes": 1
+        },
+        "button-name": {
+          "impact": "critical",
+          "nodes": 3
+        },
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 4
+        }
+      }
+    },
+    "/my-account": {
+      "httpStatus": 200,
+      "violationCount": 6,
+      "rules": {
+        "button-name": {
+          "impact": "critical",
+          "nodes": 5
+        },
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 1
+        }
+      }
+    },
+    "/help": {
+      "httpStatus": 200,
+      "violationCount": 1,
+      "rules": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 1
+        }
+      }
+    },
+    "/keyboard-shortcuts": {
+      "httpStatus": 200,
+      "violationCount": 1,
+      "rules": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 1
+        }
+      }
+    },
+    "/zzz-does-not-exist": {
+      "httpStatus": 200,
+      "violationCount": 2,
+      "rules": {
+        "color-contrast": {
+          "impact": "serious",
+          "nodes": 2
+        }
+      }
+    }
+  },
+  "total": 219
+}
